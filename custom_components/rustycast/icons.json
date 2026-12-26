@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "media_player": { "station": { "default": "mdi:radio" } },
+    "select": { "mood": { "default": "mdi:emoticon-outline" } },
+    "sensor": {
+      "alerts": { "default": "mdi:alert-circle-outline" },
+      "listeners": { "default": "mdi:headphones" },
+      "mood": { "default": "mdi:emoticon-outline" },
+      "next_track": { "default": "mdi:skip-next" },
+      "playlist": { "default": "mdi:playlist-music" }
+    },
+    "switch": { "playlist": { "default": "mdi:playlist-music" } }
+  },
+  "services": {
+    "play_playlist": { "service": "mdi:playlist-play" },
+    "set_mood": { "service": "mdi:emoticon-outline" }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Conectar con RustyCast",
+        "description": "Crea en RustyCast, en Administración, una clave de API con el rol «Operador». Con el rol «Lector», Home Assistant solo muestra las estaciones. Se necesita RustyCast {minimum} o posterior.",
+        "data": { "url": "Dirección", "api_key": "Clave de API" },
+        "data_description": {
+          "url": "Por ejemplo http://192.168.1.20:8000. Los demás reproductores también usan esta dirección para reproducir las estaciones.",
+          "api_key": "Empieza por rc_. RustyCast la muestra una sola vez."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Conectar con {name}",
+        "description": "Se encontró RustyCast en {url}. Crea allí, en Administración, una clave de API con el rol «Operador». Con el rol «Lector», Home Assistant solo muestra las estaciones.",
+        "data": { "api_key": "Clave de API" },
+        "data_description": {
+          "api_key": "Empieza por rc_. RustyCast la muestra una sola vez."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nueva clave de API para {name}",
+        "description": "RustyCast ya no acepta la clave de API. Puede que se haya eliminado o que haya caducado.",
+        "data": { "api_key": "Clave de API" },
+        "data_description": {
+          "api_key": "Empieza por rc_. RustyCast la muestra una sola vez."
+        }
+      },
+      "reconfigure": {
+        "title": "Conexión con {name}",
+        "data": { "url": "Dirección", "api_key": "Nueva clave de API" },
+        "data_description": {
+          "url": "Por ejemplo http://192.168.1.20:8000. Los demás reproductores también usan esta dirección para reproducir las estaciones.",
+          "api_key": "Déjala vacía para conservar la actual."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "RustyCast no responde en esta dirección.",
+      "invalid_auth": "RustyCast no acepta esta clave de API.",
+      "invalid_url": "Esta dirección no es válida.",
+      "unsupported_version": "Este servidor es demasiado antiguo. Actualiza RustyCast a {minimum} o posterior.",
+      "unknown": "Error inesperado. Hay detalles en el registro."
+    },
+    "abort": {
+      "already_configured": "Este servidor ya está configurado.",
+      "already_in_progress": "Este servidor ya se está configurando.",
+      "cannot_connect": "RustyCast no responde en esta dirección.",
+      "reauth_successful": "La nueva clave de API funciona.",
+      "reconfigure_successful": "La nueva conexión funciona.",
+      "unsupported_version": "Este servidor es demasiado antiguo. Actualiza RustyCast a {minimum} o posterior.",
+      "wrong_server": "Este es otro servidor de RustyCast. Añádelo como uno nuevo."
+    }
+  },
+  "entity": {
+    "media_player": {
+      "station": {
+        "state_attributes": {
+          "closed": {
+            "name": "Horario de cierre",
+            "state": { "false": "No", "true": "Sí" }
+          },
+          "mood": { "name": "Ambiente" },
+          "playlist_sound_mode": { "name": "Sonido de la playlist" },
+          "source": { "name": "Fuente", "state": { "program": "Programa" } },
+          "source_until": { "name": "Fuente hasta" }
+        }
+      }
+    },
+    "select": {
+      "mood": { "name": "Ambiente", "state": { "all_moods": "Todos los ambientes" } }
+    },
+    "sensor": {
+      "alerts": { "name": "Alertas", "unit_of_measurement": "alertas" },
+      "listeners": { "name": "Oyentes", "unit_of_measurement": "oyentes" },
+      "mood": { "name": "Ambiente activo", "state": { "all_moods": "Todos los ambientes" } },
+      "next_track": {
+        "name": "Canción siguiente",
+        "state_attributes": {
+          "artist": { "name": "Artista" },
+          "expected_at": { "name": "Prevista a las" },
+          "playlist": { "name": "Playlist" },
+          "title": { "name": "Título" }
+        }
+      },
+      "playlist": { "name": "Playlist actual" }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": { "message": "No se puede conectar con RustyCast: {error}" },
+    "invalid_auth": { "message": "RustyCast no acepta la clave de API." },
+    "refused": { "message": "RustyCast lo rechazó: {error}" },
+    "unknown_playlist": {
+      "message": "La estación {station} no tiene ninguna playlist «{name}» activada y con canciones."
+    },
+    "unknown_sound_mode": { "message": "No existe el preajuste de sonido «{name}»." },
+    "unknown_station": {
+      "message": "Esta estación no existe o no se puede conectar con su servidor."
+    },
+    "unsupported_version": {
+      "message": "El servidor tiene la versión {version}. Actualiza RustyCast a {minimum} o posterior."
+    },
+    "wrong_server": {
+      "message": "Ahora hay otro servidor de RustyCast en esta dirección. Corrige la dirección de la integración."
+    }
+  },
+  "issues": {
+    "media_unavailable": {
+      "title": "La carpeta de música de {server} no está disponible",
+      "description": "RustyCast no encuentra nada en su carpeta de música `{detail}`. Puede que el disco no esté conectado. No se ha eliminado nada de la biblioteca.\n\nEste aviso desaparece cuando la carpeta vuelve a estar disponible. [Abrir RustyCast]({url})"
+    },
+    "disk_low": {
+      "title": "El disco de {server} está casi lleno",
+      "description": "Queda poco espacio para `{detail}`.\n\nEste aviso desaparece cuando vuelve a haber espacio suficiente. [Abrir RustyCast]({url})"
+    },
+    "backup_failed": {
+      "title": "Falló la copia de seguridad de {server}",
+      "description": "RustyCast no pudo guardar su copia de seguridad: {detail}\n\nEste aviso desaparece tras la próxima copia correcta. [Abrir RustyCast]({url})"
+    },
+    "port_unavailable": {
+      "title": "{server} no puede abrir un puerto",
+      "description": "RustyCast no pudo abrir un puerto para Snapcast: {detail}\n\nPuede que lo use otro programa. Elige otro puerto en los ajustes de la estación. [Abrir RustyCast]({url})"
+    },
+    "undeclared_proxy": {
+      "title": "{server} no conoce su proxy",
+      "description": "Llegan solicitudes a través de un proxy en `{detail}` que no está declarado en RustyCast. Por eso todos los oyentes parecen tener la misma dirección.\n\nAñade el proxy en los ajustes del servidor. [Abrir RustyCast]({url})"
+    },
+    "geoip_missing": {
+      "title": "{server} no puede reconocer países",
+      "description": "Una estación tiene reglas por país, pero RustyCast no tiene una base de datos para reconocerlos.\n\nAñade la base de datos o quita las reglas. [Abrir RustyCast]({url})"
+    }
+  },
+  "services": {
+    "play_playlist": {
+      "name": "Reproducir playlist",
+      "description": "Reproduce una playlist en lugar del programa.",
+      "fields": {
+        "playlist": {
+          "name": "Playlist",
+          "description": "Nombre de la playlist, como en la lista de fuentes del reproductor."
+        },
+        "duration": {
+          "name": "Duración",
+          "description": "El programa vuelve después de este tiempo, de un minuto a siete días. Sin duración, la playlist suena hasta que alguien elija de nuevo el programa."
+        },
+        "now": {
+          "name": "De inmediato",
+          "description": "Salta la canción actual. Si no, el cambio se oye cuando termina."
+        }
+      }
+    },
+    "set_mood": {
+      "name": "Cambiar ambiente",
+      "description": "Usa solo las playlists de un ambiente y las que no tienen ninguno.",
+      "fields": {
+        "mood": {
+          "name": "Ambiente",
+          "description": "Nombre del ambiente. Déjalo vacío para usar las playlists de todos los ambientes."
+        },
+        "now": {
+          "name": "De inmediato",
+          "description": "Salta la canción actual. Si no, el cambio se oye cuando termina."
+        }
+      }
+    }
+  }
+}

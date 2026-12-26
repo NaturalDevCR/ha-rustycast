@@ -1,0 +1,162 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Connect to RustyCast",
+        "description": "Create an API key with the role “Operator” in RustyCast, under Administration. With the role “Viewer”, Home Assistant only shows the stations. RustyCast {minimum} or later is needed.",
+        "data": { "url": "Address", "api_key": "API key" },
+        "data_description": {
+          "url": "For example http://192.168.1.20:8000. Other media players also use this address to play the stations.",
+          "api_key": "Starts with rc_. RustyCast shows it only once."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Connect to {name}",
+        "description": "RustyCast was found at {url}. Create an API key with the role “Operator” there, under Administration. With the role “Viewer”, Home Assistant only shows the stations.",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "Starts with rc_. RustyCast shows it only once." }
+      },
+      "reauth_confirm": {
+        "title": "New API key for {name}",
+        "description": "RustyCast no longer accepts the API key. It may have been deleted or may have expired.",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "Starts with rc_. RustyCast shows it only once." }
+      },
+      "reconfigure": {
+        "title": "Connection to {name}",
+        "data": { "url": "Address", "api_key": "New API key" },
+        "data_description": {
+          "url": "For example http://192.168.1.20:8000. Other media players also use this address to play the stations.",
+          "api_key": "Leave it empty to keep the current one."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "There is no answer from RustyCast at this address.",
+      "invalid_auth": "RustyCast does not accept this API key.",
+      "invalid_url": "This is not a valid address.",
+      "unsupported_version": "This server is too old. Update RustyCast to {minimum} or later.",
+      "unknown": "Unexpected error. The log has details."
+    },
+    "abort": {
+      "already_configured": "This server is already set up.",
+      "already_in_progress": "This server is already being set up.",
+      "cannot_connect": "There is no answer from RustyCast at this address.",
+      "reauth_successful": "The new API key works.",
+      "reconfigure_successful": "The new connection works.",
+      "unsupported_version": "This server is too old. Update RustyCast to {minimum} or later.",
+      "wrong_server": "This is another RustyCast server. Add it as a new one instead."
+    }
+  },
+  "entity": {
+    "media_player": {
+      "station": {
+        "state_attributes": {
+          "closed": {
+            "name": "Closing hours",
+            "state": { "false": "No", "true": "Yes" }
+          },
+          "mood": { "name": "Mood" },
+          "playlist_sound_mode": { "name": "Sound of the playlist" },
+          "source": { "name": "Source", "state": { "program": "Program" } },
+          "source_until": { "name": "Source until" }
+        }
+      }
+    },
+    "select": {
+      "mood": { "name": "Mood", "state": { "all_moods": "All moods" } }
+    },
+    "sensor": {
+      "alerts": { "name": "Alerts", "unit_of_measurement": "alerts" },
+      "listeners": { "name": "Listeners", "unit_of_measurement": "listeners" },
+      "mood": { "name": "Active mood", "state": { "all_moods": "All moods" } },
+      "next_track": {
+        "name": "Next track",
+        "state_attributes": {
+          "artist": { "name": "Artist" },
+          "expected_at": { "name": "Expected at" },
+          "playlist": { "name": "Playlist" },
+          "title": { "name": "Title" }
+        }
+      },
+      "playlist": { "name": "Current playlist" }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": { "message": "RustyCast cannot be reached: {error}" },
+    "invalid_auth": { "message": "RustyCast does not accept the API key." },
+    "refused": { "message": "RustyCast refused this: {error}" },
+    "unknown_playlist": {
+      "message": "The station {station} has no playlist “{name}” that is turned on and has tracks."
+    },
+    "unknown_sound_mode": { "message": "There is no sound preset “{name}”." },
+    "unknown_station": { "message": "This station does not exist, or its server cannot be reached." },
+    "unsupported_version": {
+      "message": "The server has version {version}. Update RustyCast to {minimum} or later."
+    },
+    "wrong_server": {
+      "message": "There is another RustyCast server at this address now. Correct the address of the integration."
+    }
+  },
+  "issues": {
+    "media_unavailable": {
+      "title": "The music folder of {server} is not available",
+      "description": "RustyCast finds nothing in its music folder `{detail}`. The disk may not be connected. Nothing was deleted from the library.\n\nThis message disappears when the folder is available again. [Open RustyCast]({url})"
+    },
+    "disk_low": {
+      "title": "The disk of {server} is almost full",
+      "description": "There is little space left for `{detail}`.\n\nThis message disappears when there is enough space again. [Open RustyCast]({url})"
+    },
+    "backup_failed": {
+      "title": "The backup of {server} failed",
+      "description": "RustyCast could not save its backup: {detail}\n\nThis message disappears after the next successful backup. [Open RustyCast]({url})"
+    },
+    "port_unavailable": {
+      "title": "{server} cannot open a port",
+      "description": "RustyCast could not open a port for Snapcast: {detail}\n\nAnother program may use it. Choose another port in the settings of the station. [Open RustyCast]({url})"
+    },
+    "undeclared_proxy": {
+      "title": "{server} does not know its proxy",
+      "description": "Requests arrive through a proxy at `{detail}` that is not declared in RustyCast. Because of that, all listeners seem to have the same address.\n\nAdd the proxy in the settings of the server. [Open RustyCast]({url})"
+    },
+    "geoip_missing": {
+      "title": "{server} cannot recognize countries",
+      "description": "A station has rules for countries, but RustyCast has no database to recognize them.\n\nAdd the database or remove the rules. [Open RustyCast]({url})"
+    }
+  },
+  "services": {
+    "play_playlist": {
+      "name": "Play playlist",
+      "description": "Plays a playlist instead of the program.",
+      "fields": {
+        "playlist": {
+          "name": "Playlist",
+          "description": "Name of the playlist, as in the list of sources of the media player."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "The program returns after this time, from one minute to seven days. Without a duration, the playlist plays until somebody chooses the program again."
+        },
+        "now": {
+          "name": "At once",
+          "description": "Skips the current track. Otherwise the change is heard when it ends."
+        }
+      }
+    },
+    "set_mood": {
+      "name": "Set mood",
+      "description": "Uses only the playlists of a mood, and those without any.",
+      "fields": {
+        "mood": {
+          "name": "Mood",
+          "description": "Name of the mood. Leave it out to use the playlists of all moods."
+        },
+        "now": {
+          "name": "At once",
+          "description": "Skips the current track. Otherwise the change is heard when it ends."
+        }
+      }
+    }
+  }
+}

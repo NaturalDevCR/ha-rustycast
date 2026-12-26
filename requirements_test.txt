@@ -1,0 +1,5 @@
+pytest-homeassistant-custom-component==0.13.375
+ruff==0.17.6
+mypy==2.4.1
+# The version of Home Assistant 2026.10. Its test tools do not work with later ones.
+habluetooth==7.1.2
