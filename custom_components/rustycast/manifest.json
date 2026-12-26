@@ -1,6 +1,7 @@
 {
   "domain": "rustycast",
   "name": "RustyCast",
+  "categories": ["media_entertainment.music_radio_services"],
   "codeowners": ["@NaturalDevCR"],
   "config_flow": true,
   "documentation": "https://github.com/NaturalDevCR/ha-rustycast",
